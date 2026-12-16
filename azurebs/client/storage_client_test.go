@@ -104,7 +104,7 @@ var _ = Describe("SignedUrl permissions", func() {
 	})
 })
 
-// Pinned against github.com/Azure/azure-sdk-for-go/sdk/internal@v1.13.0.
+// Pinned against github.com/Azure/azure-sdk-for-go/sdk/internal@v1.13.1.
 //
 // As of azcore v1.23.3 the default http.Client was moved out of azcore's
 // runtime package (runtime/transport_default_http_client.go) into the shared
@@ -117,8 +117,8 @@ var _ = Describe("SignedUrl permissions", func() {
 // pinnedVersion and pinnedHash below.
 var _ = Describe("azcore transport defaults drift detection", func() {
 	It("transport.go has not changed since it was last reviewed", func() {
-		const pinnedVersion = "v1.13.0"
-		const pinnedHash = "c9c688e0af848b51e71dc962539619700db280d0583f102cf8b2fbf772f8babd"
+		const pinnedVersion = "v1.13.1"
+		const pinnedHash = "027feef081235d6baf505236a1a7667a8d3b38ae7268e687706409b4a1057c19"
 
 		out, err := exec.Command("go", "list", "-m", "-json", "github.com/Azure/azure-sdk-for-go/sdk/internal").Output()
 		Expect(err).NotTo(HaveOccurred(), "go list failed: %v", err)

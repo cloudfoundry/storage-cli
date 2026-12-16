@@ -24,8 +24,6 @@ import (
 	azContainer "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/container"
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/sas"
 
-	"golang.org/x/net/http2"
-
 	"github.com/cloudfoundry/storage-cli/azurebs/config"
 )
 
@@ -154,7 +152,7 @@ func buildClientOptions(storageConfig config.AZStorageConfig) (*azcore.ClientOpt
 	// Its DefaultHTTPClient and the underlying transport cannot be reused
 	// directly while applying our custom timeouts, so we replicate the settings
 	// here to preserve the SDK's tuned defaults. Keep this in sync with the
-	// pinned version: github.com/Azure/azure-sdk-for-go/sdk/internal@v1.13.0
+	// pinned version: github.com/Azure/azure-sdk-for-go/sdk/internal@v1.13.1
 	// (see the drift-detection test in storage_client_test.go).
 	transport := &http.Transport{
 		Proxy: http.ProxyFromEnvironment,
@@ -172,13 +170,12 @@ func buildClientOptions(storageConfig config.AZStorageConfig) (*azcore.ClientOpt
 			MinVersion:    tls.VersionTLS12,
 			Renegotiation: tls.RenegotiateFreelyAsClient,
 		},
-	}
-	// TODO: evaluate removing this once https://github.com/golang/go/issues/59690 has been fixed
-	if http2Transport, err := http2.ConfigureTransports(transport); err == nil { //nolint:staticcheck
-		// if the connection has been idle for 10 seconds, send a ping frame for a health check
-		http2Transport.ReadIdleTimeout = 10 * time.Second //nolint:staticcheck
-		// if there's no response to the ping within the timeout, the connection will be closed
-		http2Transport.PingTimeout = 5 * time.Second //nolint:staticcheck
+		HTTP2: &http.HTTP2Config{
+			// if the connection has been idle for 10 seconds, send a ping frame for a health check
+			SendPingTimeout: 10 * time.Second,
+			// if there's no response to the ping within the timeout, the connection will be closed
+			PingTimeout: 5 * time.Second,
+		},
 	}
 
 	if responseHeaderTimeout > 0 {
