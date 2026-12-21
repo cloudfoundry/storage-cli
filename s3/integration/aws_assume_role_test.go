@@ -48,7 +48,7 @@ var _ = Describe("Testing AWS assume role ", Label("aws", "assume-role"), func()
 			defer os.Remove(notAssumeRoleConfigPath) //nolint:errcheck
 
 			s3CLISession, err := integration.RunS3CLI(s3CLIPath, notAssumeRoleConfigPath, storageType, "exists", s3Filename)
-			GinkgoWriter.Println("error is %v", err)
+			GinkgoWriter.Printf("error is %v\n", err)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(s3CLISession.ExitCode()).ToNot(BeZero())
 
@@ -56,7 +56,7 @@ var _ = Describe("Testing AWS assume role ", Label("aws", "assume-role"), func()
 			defer os.Remove(assumeRoleConfigPath) //nolint:errcheck
 
 			s3CLISession, err = integration.RunS3CLI(s3CLIPath, assumeRoleConfigPath, storageType, "exists", s3Filename)
-			GinkgoWriter.Println("error is %v", err)
+			GinkgoWriter.Printf("error is %v\n", err)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(s3CLISession.ExitCode()).To(BeZero())
 		})
